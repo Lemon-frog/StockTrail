@@ -1,0 +1,44 @@
+DEVELOPMENT ENVIRONMENT TESTS (not live database tests)
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+
+No syntax errors detected in ./reports.php
+No syntax errors detected in ./logout.php
+No syntax errors detected in ./products.php
+No syntax errors detected in ./categories.php
+No syntax errors detected in ./index.php
+No syntax errors detected in ./dashboard.php
+No syntax errors detected in ./users.php
+No syntax errors detected in ./stock.php
+No syntax errors detected in ./product_delete.php
+No syntax errors detected in ./product_form.php
+No syntax errors detected in ./config.php
+No syntax errors detected in ./includes/reporting.php
+No syntax errors detected in ./includes/stock.php
+No syntax errors detected in ./includes/ui.php
+No syntax errors detected in ./includes/header.php
+No syntax errors detected in ./includes/footer.php
+No syntax errors detected in ./includes/auth.php
+No syntax errors detected in ./includes/db.php
+No syntax errors detected in ./movements.php
+No syntax errors detected in ./login.php
+PASS JavaScript syntax
+
+Simulated PDO transaction helper tests:
+PASS stock in + log
+PASS stock out reaches reorder level
+PASS overdraw rejected and rolled back
+PASS rollback on failed movement insert
+PASS zero balance allowed
+PASS reject quantity ""
+PASS reject quantity "0"
+PASS reject quantity "-1"
+PASS reject quantity "1.5"
+PASS reject quantity "1e3"
+PASS reject quantity "4294967296"
+PASS reject quantity "abc"
+PASS max quantity allowed
+PASS CSV formula escaping
+PASS date validation
+
+HTTP smoke: stock in, stock out, movements, reports, categories and dashboard all returned 302 to login without a session; login returned 200.
+Pending: real database upgrade, SQL execution, authenticated UI, live permissions, CSV, concurrency and performance.

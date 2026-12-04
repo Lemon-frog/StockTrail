@@ -1,0 +1,18 @@
+2026-11-26 — Phase 1 UI redesign
+- Added assets/logo.svg, assets/app.js and includes/ui.php.
+- Replaced assets/style.css, shared header/footer and login presentation.
+- Expanded dashboard with real aggregate queries and recent movements.
+- Added whitelisted product status filtering and peso display.
+- Restyled user and product forms; preserved existing CRUD logic.
+- Fixed empty CSRF token acceptance in includes/auth.php.
+- Updated README and progress report.
+- No database schema changes; config.php and database.sql unchanged.
+
+2026-11-29 — Phase 2
+- Stock In / Stock Out pages, advisory stock preview and transactional stock helper with row lock.
+- Read-only movement history with date, product and type filters; dashboard and product quick actions.
+- Admin categories, current inventory and filtered movement reports, inventory/low-stock/movement CSV.
+- Existing Ocean & Mint CSS extended, no framework or new dependencies.
+- Fresh schema and one-time migration: restrict category deletion, enforce category membership and CHECK constraints, index movement date.
+- No-store response headers, strict session mode, Philippine database session time zone, CSV formula mitigation and Apache file access protection.
+- Tests: syntax and simulated transaction logic passed; real database verification pending.

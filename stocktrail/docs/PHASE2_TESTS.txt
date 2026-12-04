@@ -1,0 +1,22 @@
+STOCKTRAIL — PHASE 2 TEST CHECKLIST
+Use a BACKUP or disposable test database, not production. All actual results/status remain Pending until verified by your team on XAMPP. Do not treat simulated tests as real DB evidence.
+
+TC-003 Stock In: Corned Beef 150g starts at 12 in the seed data. Record IN 5; expect 17 and a movement of +5 with your user and date.
+TC-004 Stock Out: Record OUT 5 on that product; expect 12 and a movement of -5.
+TC-005 Low stock: At 12, reorder level 12, expect low stock warning on success message, products and dashboard. Record OUT 12; expect 0 and out of stock. Restore through stock in, not direct edits.
+TC-006 Reports/CSV: As admin, compare the inventory CSV with on-screen balances. Filter movement report by today's date/type/product and compare downloaded rows with displayed rows. Test low-stock export. Open CSV in a spreadsheet. Verify malicious-looking note =1+1 appears as text, not a formula.
+TC-012 Role permissions: As staff, view products and record movements; reports.php and reports.php?export=inventory, categories.php, users.php, product_form.php must return 403. Repeat direct POST attempts without changing records.
+TC-013 CSRF: Using browser devtools on a disposable account, remove or change the hidden csrf token from the stock form and submit; expect rejection, unchanged quantity and history.
+TC-014 Validation: Test blank, zero, negative, decimal, alphabetic, overly large quantity and >255-character notes (server-side, bypass HTML validation on disposable DB). Expect errors, no records changed.
+TC-015 Stock out limit: Try OUT larger than available stock. Expect rejection; compare quantity and movement count before/after.
+TC-016 Uniqueness: Attempt duplicate category and duplicate username. Expect rejection. Try deleting an in-use category and verify its products still belong to it.
+TC-018 Movement record: Inspect stock_movements in phpMyAdmin after both transactions. Check product_id, type, quantity, user_id, date, and note; no edit/delete controls.
+TC-019 Product archive: As admin, archive a product that has movements. Expect it to disappear from products, dashboard totals, current inventory report/CSV, and stock-operation choices. Verify its row remains with archived_at set, its quantity and movement history are unchanged and visible in movement reports, and a direct stock submission for it is rejected.
+Additional: Test two concurrent stock-outs that together exceed available quantity; only valid transactions should commit. Test forced insert failure on a disposable test database; quantity must remain unchanged. Check backup/restore and both the Phase 2 and product archive migrations separately; compare pre/post product quantity and movement count. Test performance targets in plan section 7; no live measurements yet. Re-run TC-001,002,007–011,017 from plan.
+
+Reconciliation query (expect zero rows):
+SELECT p.id, p.name, p.quantity, COALESCE(SUM(CASE WHEN m.type='in' THEN CAST(m.quantity AS SIGNED) ELSE -CAST(m.quantity AS SIGNED) END),0) AS recorded
+FROM products p LEFT JOIN stock_movements m ON m.product_id=p.id
+GROUP BY p.id,p.name,p.quantity HAVING p.quantity <> recorded;
+
+Evidence screenshots: stock in form, successful transaction, stock out form, rejection for excessive stock out, dashboard at reorder level, movement history, reports and downloaded CSV, admin category page, staff access denial, phpMyAdmin movement rows. Record actual result and Pass/Fail for each case in project plan test table.

@@ -1,0 +1,9 @@
+STOCKTRAIL — DEVELOPMENT PROGRESS
+November 29, 2026 | Phase 2 | Project Plan v1.3
+
+Phase 1: login/logout, admin/staff roles, user and product management, dashboard, search and filters, Ocean & Mint interface.
+Phase 2: implemented stock in and out, read-only movement history, stock-level warnings, live dashboard integration, admin category management, inventory and stock movement reports and CSV export. Transactions use a product row lock and write the stock balance and history together. Excess stock-out and invalid quantities are rejected by code. Existing schema has an upgrade script that preserves data and strengthens constraints.
+
+Verification completed in development environment: 20 PHP files passed syntax checks on PHP 8.4; JavaScript syntax check; simulated PDO tests for successful stock in/out, reorder threshold, overdraw, zero balance, failed insert rollback, invalid quantities, CSV formula escaping and date validation. Unauthenticated new pages redirected to login. Live database, migration, concurrency, authenticated UI and CSV verification remain pending on XAMPP.
+
+Next: run the test cases, record actual results and screenshots, complete security review and user guide/presentation on December 2–3, demonstrate December 4. No final acceptance status claimed.
